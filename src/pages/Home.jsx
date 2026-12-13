@@ -126,7 +126,7 @@ function Security() {
   const radius = useTransform(scrollYProgress, [0, 1], [56, 24]);
   return (
     <section ref={ref} className="sec-outer">
-      <motion.div className="sec-panel on-light" style={{ scale, borderRadius: radius }}>
+      <motion.div className="sec-panel" style={{ scale, borderRadius: radius }}>
         <div className="wrap pad">
           <Reveal className="eyebrow" y={12}>{t.approachPage.securityTitle}</Reveal>
           <SplitTitle as="h2" lines={[t.home.securityTitle]} className="display h-l" inView />

@@ -23,7 +23,7 @@ export default function Approach() {
         ))}
       </section>
       <section className="sec-outer" style={{ marginTop: 'clamp(72px,9vw,140px)' }}>
-        <div className="sec-panel on-light" style={{ borderRadius: 32 }}>
+        <div className="sec-panel" style={{ borderRadius: 32 }}>
           <div className="wrap pad">
             <SplitTitle as="h2" lines={[p.securityTitle]} className="display h-l" inView />
             <Reveal delay={0.1}><p className="lead" style={{ marginTop: 24 }}>{t.home.securityLead}</p></Reveal>

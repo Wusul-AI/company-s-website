@@ -17,13 +17,13 @@ export default function About() {
           </div>
         </div>
       </section>
-      <section className="light on-light">
+      <section className="light">
         <div className="wrap pad">
           <SplitTitle as="h2" lines={[p.teamTitle]} className="display h-l" inView />
           <div className="team">
             {p.team.map((m, i) => <Reveal key={i} delay={0.1 * i}><h3>{m.t}</h3><p className="muted">{m.d}</p></Reveal>)}
           </div>
-          <Reveal><p className="note" style={{ marginTop: 40, color: 'var(--slate)' }}>{p.based}</p></Reveal>
+          <Reveal><p className="note" style={{ marginTop: 40, color: 'var(--mist)' }}>{p.based}</p></Reveal>
         </div>
       </section>
       <section className="wrap pad">
