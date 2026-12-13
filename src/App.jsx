@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 import { STRINGS, ROUTES } from './i18n.js';
 import Nav from './components/Nav.jsx';
 import Footer from './components/Footer.jsx';
+import Cursor from './components/Cursor.jsx';
 import Home from './pages/Home.jsx';
 import Services from './pages/Services.jsx';
 import Solutions from './pages/Solutions.jsx';
@@ -85,6 +86,7 @@ export default function App() {
       <MotionConfig reducedMotion="user" transition={{ ease: EASE, duration: 0.9 }}>
         <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>{t.nav.skip}</a>
         <Nav />
+        <Cursor />
         <AnimatePresence mode="wait" onExitComplete={() => scrollTop(true)}>
           <motion.main
             id="main"

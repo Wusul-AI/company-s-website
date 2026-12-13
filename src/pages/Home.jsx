@@ -31,7 +31,7 @@ function Hero() {
 
   return (
     <section ref={ref} className="hero" onPointerMove={onMove}>
-      <motion.div className="glow" style={{ left: gx, top: gy }} aria-hidden="true" />
+      <div className="glow-wrap" aria-hidden="true"><motion.div className="glow" style={{ left: gx, top: gy }} /></div>
       <div className="wrap hero-grid">
         <motion.div style={{ y: textY, opacity: fade }}>
           <Reveal className="eyebrow" y={12} delay={0.2}>{t.home.eyebrow}</Reveal>

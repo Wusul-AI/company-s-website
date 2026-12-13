@@ -16,12 +16,22 @@ export default function Nav() {
   const ddTimer = useRef();
   const { scrollY } = useScroll();
 
+  // Hide once the visitor scrolls down; show again only after a deliberate scroll up
+  // (60px accumulated) or when the pointer moves to the top edge / over the header.
+  const acc = useRef(0);
+  const hovering = useRef(false);
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0;
+    const d = y - prev;
     setScrolled(y > 24);
-    setHidden(y > 400 && y > prev + 2 && !dd && !open);
-    if (y < prev - 2) setHidden(false);
+    if (y < 120) { acc.current = 0; setHidden(false); return; }
+    if (dd || open || hovering.current) return;
+    acc.current = Math.sign(d) === Math.sign(acc.current) ? acc.current + d : d;
+    if (acc.current > 8) setHidden(true);
+    else if (acc.current < -60) setHidden(false);
   });
+  const reveal = () => { hovering.current = true; setHidden(false); };
+  const leave = () => { hovering.current = false; acc.current = 0; };
 
   useEffect(() => { setOpen(false); setDd(false); }, [route]);
   useEffect(() => {
@@ -38,7 +48,8 @@ export default function Nav() {
 
   return (
     <>
-      <header className={`nav${scrolled || open ? ' scrolled' : ''}${hidden ? ' hidden' : ''}`}>
+      <div className="nav-hot" onMouseEnter={reveal} aria-hidden="true" />
+      <header className={`nav${scrolled || open ? ' scrolled' : ''}${hidden ? ' hidden' : ''}`} onMouseEnter={reveal} onMouseLeave={leave} onFocusCapture={reveal} onBlurCapture={leave}>
         <div className="wrap nav-in">
           <a href="#" className="brand" onClick={link('')} aria-label="Wusul, home">
             <Mark />
